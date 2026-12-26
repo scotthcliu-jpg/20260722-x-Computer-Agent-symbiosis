@@ -19,7 +19,7 @@
 | GitHub | `https://github.com/scotthcliu-jpg/20260722-x-Computer-Agent-symbiosis.git` |
 | Branch | `main` |
 | Knowledge／legacy source | Google Drive 僅供知識與舊資料參考，不可作為執行、Git 或提交位置 |
-| Architecture release | `agent-sync-v1.2.4` |
+| Architecture release | `agent-sync-v1.2.6` |
 
 ## 已確認決策
 
@@ -28,6 +28,15 @@
 3. `PROJECT.md`、`HANDOFF.md`、`AGENTS.md`、`CLAUDE.md` 是專案接力的 canonical files。
 4. Google Drive 用於發布 `core_rule.md`、同步 Obsidian 與保存核准資料；不作為 Git working tree，也不同步 `.git` 或暫存檔。
 5. 公開靜態 HTML 預設由 `main/docs` 的 `docs/index.html` 透過 GitHub Pages 發布；Cloudflare Pages、Netlify、Google Sites 依文件規則分工。
+
+## 共用根目錄防污染閘門（2026-12-26，`agent-sync-v1.2.6`）
+
+- 2026-12-26 開工檢查發現共用根目錄 `my-agent-2026` 有 2 個來自其他專案的未追蹤項目：`000_Agent/memory/daily/2026-12-25.md`（`上海靜安豪景租賃`）與 `000_Agent/skills/圓滿資產配置最低遺產稅/`（`Scott+Kim 圓滿專案`）。
+- 已將兩項分別搬移回各自專案資料夾：`100_Todo/projects/active/上海靜安豪景租賃/000_Agent/memory/daily/2026-12-25.md` 與 `100_Todo/projects/active/Scott+Kim 圓滿專案/skills/圓滿資產配置最低遺產稅/`（移除 `~/.claude/skills` 全域暴露）。
+- 已發布共用架構 `agent-sync-v1.2.6`（`my-agent-2026` commit `c38ccea38b6aaa1e291a51cdc2e4c7043ab625cd`，tag `agent-sync-v1.2.6`）：
+  - `core_rule.md`（同步至 `CLAUDE.md`、`AGENTS.md` 與 Google Drive）明確區分專案級與共用級 `memory/daily/` 及 `skills/` 放置邊界。
+  - `project-wrapup/SKILL.md` 新增唯讀 **Shared Root Contamination Gate**，專案收工宣告 `success` 前必須確認共用根目錄無本次 session 新增的未追蹤／變更項目。
+  - `architecture-manifest.json` 升級為 `1.2.6` / `agent-sync-v1.2.6`（`migration_owner: Antigravity`）；`sync-health.ps1 -Agent All` 驗證為 `PASS (0 failures, 0 warnings)`。
 
 ## 開新專案 Skill（2026-10-30）
 

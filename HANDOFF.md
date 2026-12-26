@@ -2,53 +2,50 @@
 
 ## 目前做到哪
 
-已發布共用「開新專案」Skill（`new-project`），並把三項輸入、十階段執行清單與黑板流程圖寫入 Obsidian 知識庫，筆記、索引與圖片皆已讀回或核對雜湊。共用架構 `agent-sync-v1.2.4` 與 chezmoi 入口已推送；`sync-health.ps1 -Agent All` 為 PASS。前次每週知識預覽演練成果保留於下方狀態。
+2026-12-26 開工時 `sync-health.ps1` 發現共用根目錄 `my-agent-2026` 有 2 個來自其他專案的未追蹤項目。已查明根因（相對路徑歧義＋`~/.claude/skills` Junction 直通共用 repo＋收工缺乏共用根目錄檢查），將兩項各自歸位回原專案，並發布共用架構 **`agent-sync-v1.2.6`**（新增 **Shared Root Contamination Gate** 與路徑角色規則），`sync-health.ps1 -Agent All` 通過（`PASS 0/0`）。
 
 ## 目前狀態
 
-- 新 Skill：`000_Agent/skills/new-project/SKILL.md` 已追蹤；Codex 與 OpenCode junction 已驗證，Claude 共用 Skills 根目錄可讀。
-- 排程：`Ready`，下一次 2026-11-01 20:00（Asia/Taipei）；`LastTaskResult = 1` 是 2026-10-27 非排程時段直接觸發被安全閘門拒絕，不是手動預覽失敗。
-- 模式：`preview`；不寫入 Vault，不自動消化 Evernote 歷史佇列，不處理私人健康資料。
-- 知識成果：`知識庫/20261028_AI Agent專案與Obsidian知識庫分工.md`、`知識庫/20261028_AI Agent知識治理與跨平台工作流.md` 等已建立；索引共 20 篇。
-- 圖解成果：`創作庫/AI Agent/20261028_AI Agent專案與Obsidian知識庫分工_餐巾紙圖解.png` 已嵌入原知識頁，附件區未留副本。
-- 新增知識頁：`知識庫/20261030_開新專案Skill執行流程.md`；索引共 20 篇。黑板圖正式版本與生成說明在 `docs/images/new-project-skill/`，Vault 展示副本位於 `創作庫/AI Agent/`。
-- Q&A：無新增；前次 6 條的唯一可編輯權威為 `docs/20260722-20260724-跨電腦跨AI-Agents架構對話Q&A.md`。
+- 共用架構：`agent-sync-v1.2.6`（`my-agent-2026` commit `c38ccea38b6aaa1e291a51cdc2e4c7043ab625cd`，tag `agent-sync-v1.2.6`），`sync-health.ps1 -Agent All` 為 `PASS`。
+- 兩項未追蹤清理完成：`000_Agent/memory/daily/2026-12-25.md` 已移至 `上海靜安豪景租賃/000_Agent/memory/daily/`；`000_Agent/skills/圓滿資產配置最低遺產稅/` 已移至 `Scott+Kim 圓滿專案/skills/`（已非全域載入）。
+- Q&A：唯一可編輯權威 `docs/20260722-20260724-跨電腦跨AI-Agents架構對話Q&A.md` 新增 **2 則**（第十三節：共用根目錄防污染閘門）。
+- 每週知識重整排程：`SecondBrain-WeeklyKnowledgeReview` 本次未檢查執行紀錄（前次設定為 `Ready`、`preview` 模式）。
 
 ## 接手狀態
 
 - handoff_ready: yes
-- session start commit: `c95bfe7d04d70aae2ae03545dcfc6045c2a4dc4d`
+- session start commit: `76c6b3b0cf713780a7d3d8850bd5faa2f4cfb335`
 - expected Git root: `C:\Users\user\Documents\Codex\2026Claude\100_Todo\projects\active\20260722-x-Computer-Agent-symbiosis`
 - expected branch: `main`
 - expected remote: `https://github.com/scotthcliu-jpg/20260722-x-Computer-Agent-symbiosis.git`
-- last sync verification: 2026-10-30；本次交接更新 push 後以 live `git ls-remote` 確認 local HEAD = remote `main`（最終 SHA 見 Git history）
-- last updater: `Codex @ TZNB1169`
-- next Agent rule: 先執行 `project-startup`；通過後可檢查排程結果。若工作樹不乾淨、local HEAD 不等於 remote HEAD 或 `handoff_ready` 非 yes，停止寫入。
+- last sync verification: 2026-12-26 19:48 +08:00；本次交接 push 後以 live `git ls-remote` 確認 local HEAD = remote `main`（最終 SHA 見收工回報與 Git history）
+- last updater: `Antigravity @ TZNB1169`
+- next Agent rule: 先執行 `project-startup`；確認本專案工作樹乾淨、`handoff_ready: yes`、`agent-sync-v1.2.6` 與 remote HEAD 一致後再開始編輯。
 
 ## 下一步
 
-1. 2026-11-01 20:00 後檢查 `SecondBrain-WeeklyKnowledgeReview` 首次正式排程結果；不要把 2026-10-27 的 `LastTaskResult = 1` 誤判為正式週日執行失敗。
+1. 檢查 `SecondBrain-WeeklyKnowledgeReview` 自 2026-11-01 以來的正式排程結果與狀態。
 2. 確認 Claude 舊 `weekly-knowledge-review` 沒有第二個有效觸發器，再評估自動寫入。
-3. Claude／Gemini 各自完成非互動唯讀演練後，才可加入 `validated_agents`；Google Workspace 遷移原則目前是知識治理建議，不是進度或核准政策。
+3. 下次開啟 `上海靜安豪景租賃` 與 `Scott+Kim 圓滿專案` 時，分別提交已搬入的 `2026-12-25.md` 與 `skills/圓滿資產配置最低遺產稅/`（並更新 `Scott+Kim 圓滿專案/HANDOFF.md` 中的舊技能路徑）。
 
 ## 注意事項
 
-- 排程僅在 `TZNB1169\\user` 已登入且主機於週日 20:00 開機時執行；錯過不補跑。
-- 非週日 20:00 的臨時演練必須使用 `Run-WeeklyKnowledgeReview.ps1 -ManualPreview`，正式 Task Scheduler 工作會拒絕排程外觸發。
+- `C:\Users\user\.claude\skills` 是指向共用 `000_Agent/skills/` 的 Junction；建立專案專屬技能必須放在 `<專案根目錄>/skills/`，不可寫進 `~/.claude/skills` 或 `000_Agent/skills/`。
+- 單一專案收工日誌一律寫在 `<專案根目錄>/000_Agent/memory/daily/` 或 Obsidian 專案筆記，不可寫進共用根目錄 `000_Agent/memory/daily/`。
+- 每次專案收工須通過唯讀 **Shared Root Contamination Gate**（確認 `my-agent-2026` 未被本次 session 寫髒）。
 - `automation/weekly-knowledge-review/runs/` 含 Vault 快照與執行結果，已 Git 忽略，禁止提交公開 repo。
-- Codex `approval=never` 會拒絕 Obsidian MCP；目前排程分析本機快照，不直接呼叫 MCP。
-- 自動寫入尚未授權或啟用；不可把 `preview` 的成功解讀為寫入流程已通過。
+- 自動寫入尚未授權或啟用；完成舊任務排除與冪等性驗證前維持 `preview`。
 
 ## 同步狀態
 
 | 層級 | 狀態 |
 |---|---|
-| Execution 本機 NTFS | 本次更新 `PROJECT.md`、`HANDOFF.md` 及黑板圖正式檔／生成說明；Skill 本體在共用架構 Git root |
-| Version GitHub | 共用架構 v1.2.4 與 chezmoi 入口已推送；本專案交接更新 push 後以 remote HEAD 驗證 |
-| Knowledge Google Drive | 本次未修改來源；前次 Vault 預覽雜湊差異 0 |
-| Obsidian | 新知識頁與索引已讀回；黑板圖在 Vault 的展示副本與正式圖檔 SHA-256 一致 |
+| Execution 本機 NTFS | 本次更新 `PROJECT.md`、`HANDOFF.md`、`docs/20260722-20260724-跨電腦跨AI-Agents架構對話Q&A.md` |
+| Version GitHub | 本專案 push 後驗證 local HEAD = remote HEAD；共用架構 `agent-sync-v1.2.6` 已推送並驗證 |
+| Knowledge Google Drive | `G:\我的雲端硬碟\2026Claude\core_rule.md` 已同步更新至 v1.2.6 SHA-256 |
+| Obsidian | 已追加 2026-12-26 收工紀錄至 `Projects/20260722-x-Computer-Agent-symbiosis.md` |
 
 ## 最後更新
 
-- 時間：2026-10-30 22:18 +08:00
-- 更新者：Codex @ TZNB1169
+- 時間：2026-12-26 19:50 +08:00
+- 更新者：Antigravity @ TZNB1169
